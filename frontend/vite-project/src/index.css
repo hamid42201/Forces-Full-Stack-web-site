@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(body.dark-mode, body.dark-mode *));
+
+@layer base {
+  body {
+    background-color: #f3f8f5;
+    color: #0f172a;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  body.dark-mode {
+    background-color: #060c09;
+    color: #f1f5f9;
+  }
+}
+
+.cmd-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(16, 185, 129, 0.08), transparent 34rem),
+    #f3f8f5;
+  color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body.dark-mode .cmd-shell {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(16, 185, 129, 0.08), transparent 34rem),
+    #060c09;
+  color: #f1f5f9;
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-vacancy-ticker {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 28s linear infinite;
+}
+
+.animate-vacancy-ticker:hover {
+  animation-play-state: paused;
+}
+
+.cmd-surface {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 12px 32px -18px rgba(6, 78, 59, 0.22);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+body.dark-mode .cmd-surface {
+  background: #0d1713;
+  color: #f1f5f9;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.75);
+}
+
+.cmd-surface:hover {
+  transform: translateY(-3px);
+  border-color: #10b981;
+}
+
+.force-card {
+  min-height: 330px;
+  background-color: #10251c;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 46px -28px rgba(0, 0, 0, 0.75);
+}
+
+.force-card:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow: 0 24px 54px -24px rgba(0, 0, 0, 0.72);
+}
+
+.vacancy-heading {
+  background-image:
+    radial-gradient(circle at 90% 15%, rgba(16, 185, 129, 0.14), transparent 18rem),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.98), rgba(240, 253, 247, 0.95));
+}
+
+body.dark-mode .vacancy-heading {
+  background-image:
+    radial-gradient(circle at 90% 15%, rgba(16, 185, 129, 0.12), transparent 18rem),
+    linear-gradient(120deg, #0d1713, #101f19);
+}
+
+.vacancy-card {
+  min-height: 245px;
+}
+
+.animate-vacancy-ticker {
+  animation-duration: 36s;
+}
+
+.cmd-shell button:focus-visible,
+.cmd-shell select:focus-visible,
+.cmd-shell input:focus-visible,
+.cmd-shell [role="button"]:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.cmd-input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  outline: none;
+}
+
+.cmd-input:focus {
+  border-color: #10b981;
+}
+
+body.dark-mode .cmd-input {
+  background-color: #13221c;
+  color: #f8fafc;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+body.dark-mode .cmd-input option {
+  background-color: #0d1713;
+  color: #f8fafc;
+}
+
+.cmd-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.cmd-surface:hover .cmd-arrow {
+  transform: translateX(4px);
+}
